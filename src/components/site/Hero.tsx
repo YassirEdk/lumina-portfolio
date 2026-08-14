@@ -1,47 +1,55 @@
 import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useState } from "react";
 import { actress } from "@/data/portfolio";
+import { useLang } from "@/lib/i18n";
 
 export function Hero({ start }: { start: boolean }) {
+  const { t, pick } = useLang();
+  const [lite, setLite] = useState(true);
+
+  useEffect(() => {
+    const smallScreen = window.matchMedia("(max-width: 768px)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cores = navigator.hardwareConcurrency ?? 4;
+    setLite(smallScreen || reduced || cores <= 4);
+  }, []);
+
   const { scrollY } = useScroll();
-  const imageY = useTransform(scrollY, [0, 800], [0, 120]);
-  const textY = useTransform(scrollY, [0, 800], [0, -60]);
+  // parallax off on low-end
+  const imageY = useTransform(scrollY, [0, 800], lite ? [0, 0] : [0, 90]);
+  const textY = useTransform(scrollY, [0, 800], lite ? [0, 0] : [0, -40]);
 
   const ease = [0.16, 1, 0.3, 1] as const;
   const anim = start ? "shown" : "hidden";
 
   return (
-    <section id="home" className="relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-28">
+    <section
+      id="home"
+      className="relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-28"
+    >
       <motion.div
         style={{ y: imageY }}
         className="absolute inset-0 -z-10"
-        initial={{ opacity: 0, scale: 1.16 }}
-        animate={start ? { opacity: 1, scale: 1 } : {}}
-        transition={{ duration: 2.6, ease }}
+        initial={{ opacity: 0 }}
+        animate={start ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 1.2, ease }}
       >
         <img
           src={actress.heroImage}
           alt={`${actress.fullName}, actress, cinematic portrait`}
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover object-[50%_30%]"
+          className={`h-full w-full object-cover object-[50%_30%] ${
+            start ? "hero-img-zoom" : ""
+          }`}
           style={{
-            imageRendering: "auto",
             filter: "contrast(1.12) brightness(1.02)",
-            willChange: "transform",
           }}
         />
-        {/* subtle top-to-bottom vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-transparent to-background/70" />
-        {/* left-side scrim for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-background/10 to-transparent" />
-        {/* deep bottom fade */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/40 to-transparent" />
-        {/* top navbar scrim */}
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/70 to-transparent" />
-        {/* warm cinematic colour cast on shadow side */}
-        <div className="absolute inset-0 mix-blend-overlay bg-[radial-gradient(120%_80%_at_15%_65%,rgba(231,215,177,0.14),transparent_60%)]" />
-        {/* global dark filter to soften the image */}
-        <div className="absolute inset-0 bg-black/35" />
+        {/* combined vignette + scrim in a single layer */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,0.55)_0%,rgba(10,9,8,0)_35%,rgba(10,9,8,0.45)_65%,rgba(10,9,8,1)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,0.7)_0%,rgba(10,9,8,0.1)_45%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-black/30" />
       </motion.div>
 
       <motion.div
@@ -50,12 +58,12 @@ export function Hero({ start }: { start: boolean }) {
       >
         <motion.p
           className="eyebrow mb-6"
-          variants={{ hidden: { opacity: 0, y: 14 }, shown: { opacity: 1, y: 0 } }}
+          variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
           initial="hidden"
           animate={anim}
-          transition={{ duration: 1.2, delay: 0.5, ease }}
+          transition={{ duration: 0.9, delay: 0.15, ease }}
         >
-          {actress.whisper}
+          {t("hero.whisper")}
         </motion.p>
 
         <h1
@@ -69,7 +77,7 @@ export function Hero({ start }: { start: boolean }) {
                 variants={{ hidden: { y: "108%" }, shown: { y: 0 } }}
                 initial="hidden"
                 animate={anim}
-                transition={{ duration: 1.5, delay: 0.7 + i * 0.14, ease }}
+                transition={{ duration: 1.0, delay: 0.25 + i * 0.1, ease }}
               >
                 {word}
               </motion.span>
@@ -79,14 +87,14 @@ export function Hero({ start }: { start: boolean }) {
 
         <motion.div
           className="mt-8 flex flex-col gap-6 border-t border-border pt-6 md:flex-row md:items-end md:justify-between"
-          variants={{ hidden: { opacity: 0, y: 20 }, shown: { opacity: 1, y: 0 } }}
+          variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
           initial="hidden"
           animate={anim}
-          transition={{ duration: 1.4, delay: 1.15, ease }}
+          transition={{ duration: 0.9, delay: 0.55, ease }}
         >
-          <p className="eyebrow text-champagne">Actress · Performer · Storyteller</p>
+          <p className="eyebrow text-champagne">{t("hero.tagline")}</p>
           <div className="flex items-center gap-8">
-            <span className="eyebrow">{actress.location}</span>
+            <span className="eyebrow">{pick(actress.location)}</span>
             <a
               href="#showreel"
               onClick={(e) => {
@@ -95,7 +103,7 @@ export function Hero({ start }: { start: boolean }) {
               }}
               className="nav-link text-[0.7rem] uppercase tracking-[0.3em] text-foreground"
             >
-              Watch showreel
+              {t("hero.watch")}
             </a>
           </div>
         </motion.div>

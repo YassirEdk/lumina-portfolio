@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { actress } from "@/data/portfolio";
+import { useLang } from "@/lib/i18n";
 import { CinemaBackground } from "@/components/site/CinemaBackground";
 import { CustomCursor } from "@/components/site/CustomCursor";
 import { LoadingScreen } from "@/components/site/LoadingScreen";
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { t } = useLang();
   const [ready, setReady] = useState(false);
 
   return (
@@ -54,7 +56,7 @@ function Index() {
         <Contact />
       </main>
       <footer className="relative z-10 border-t border-white/10 px-6 py-10 text-center text-xs tracking-[0.35em] text-white/40 sm:px-10">
-        © {new Date().getFullYear()} {actress.fullName.toUpperCase()} · ACTRESS / PERFORMER
+        © {new Date().getFullYear()} {actress.fullName.toUpperCase()} · {t("footer.role")}
       </footer>
     </div>
   );

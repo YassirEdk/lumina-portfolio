@@ -2,20 +2,22 @@ import { AnimatePresence, motion } from "motion/react";
 import { Instagram } from "lucide-react";
 import { useEffect, useState } from "react";
 import { actress } from "@/data/portfolio";
-
-const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Collaborations", href: "#collaborations" },
-  { label: "Roles", href: "#roles" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Showreel", href: "#showreel" },
-  { label: "Contact", href: "#contact" },
-];
+import { useLang } from "@/lib/i18n";
 
 export function SiteNav({ start = true }: { start?: boolean }) {
+  const { t, lang, setLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const links = [
+    { key: "nav.home", href: "#home" },
+    { key: "nav.about", href: "#about" },
+    { key: "nav.collaborations", href: "#collaborations" },
+    { key: "nav.roles", href: "#roles" },
+    { key: "nav.gallery", href: "#gallery" },
+    { key: "nav.award", href: "#showreel" },
+    { key: "nav.contact", href: "#contact" },
+  ] as const;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -30,6 +32,34 @@ export function SiteNav({ start = true }: { start?: boolean }) {
     const el = id === "home" ? document.body : document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  const LangSwitch = ({ className = "" }: { className?: string }) => (
+    <div
+      className={`flex items-center gap-1 text-[0.65rem] uppercase tracking-[0.3em] ${className}`}
+    >
+      <button
+        type="button"
+        onClick={() => setLang("fr")}
+        aria-pressed={lang === "fr"}
+        className={`px-1 transition-colors duration-500 ${
+          lang === "fr" ? "text-champagne" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        FR
+      </button>
+      <span className="text-muted-foreground/50">/</span>
+      <button
+        type="button"
+        onClick={() => setLang("en")}
+        aria-pressed={lang === "en"}
+        className={`px-1 transition-colors duration-500 ${
+          lang === "en" ? "text-champagne" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        EN
+      </button>
+    </div>
+  );
 
   return (
     <header
@@ -58,13 +88,15 @@ export function SiteNav({ start = true }: { start?: boolean }) {
                 onClick={scrollTo(l.href)}
                 className="nav-link text-[0.7rem] uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-500 hover:text-foreground"
               >
-                {l.label}
+                {t(l.key)}
               </a>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-4">
+          <LangSwitch className="hidden md:flex" />
+
           <a
             href={`https://instagram.com/${actress.contact.instagram.replace("@", "")}`}
             target="_blank"
@@ -117,21 +149,24 @@ export function SiteNav({ start = true }: { start?: boolean }) {
                     className="flex items-baseline gap-4 py-4 font-display text-2xl tracking-wide"
                   >
                     <span className="eyebrow text-champagne">0{i + 1}</span>
-                    {l.label}
+                    {t(l.key)}
                   </a>
                 </li>
               ))}
             </ul>
-            <a
-              href={`https://instagram.com/${actress.contact.instagram.replace("@", "")}`}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setOpen(false)}
-              className="mx-6 mb-6 flex items-center justify-center gap-3 border border-border py-3 text-[0.7rem] uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:border-champagne hover:text-champagne"
-            >
-              <Instagram size={14} strokeWidth={1.4} />
-              {actress.contact.instagram}
-            </a>
+            <div className="mx-6 mb-6 flex items-center justify-between border-t border-border/60 pt-6">
+              <LangSwitch />
+              <a
+                href={`https://instagram.com/${actress.contact.instagram.replace("@", "")}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-champagne"
+              >
+                <Instagram size={14} strokeWidth={1.4} />
+                {actress.contact.instagram}
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

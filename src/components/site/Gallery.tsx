@@ -1,17 +1,21 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { gallery } from "@/data/portfolio";
+import { useLang } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const spans = [
-  "md:col-span-5 md:row-span-2",
+  "md:col-span-5",
   "md:col-span-7",
   "md:col-span-4",
-  "md:col-span-3",
-  "md:col-span-7",
+  "md:col-span-4",
+  "md:col-span-4",
+  "md:col-span-6",
+  "md:col-span-6",
 ];
 
 export function Gallery() {
+  const { t, pick } = useLang();
   const [active, setActive] = useState<number | null>(null);
 
   useEffect(() => {
@@ -22,7 +26,7 @@ export function Gallery() {
 
   return (
     <section id="gallery" className="relative mx-auto max-w-[100rem] px-6 py-28 md:px-12 md:py-40">
-      <SectionHeading index="04" kicker="Portraits" title="Gallery" />
+      <SectionHeading index={t("gallery.index")} kicker={t("gallery.kicker")} title={t("gallery.title")} />
 
       <div className="mt-16 grid auto-rows-auto gap-5 md:grid-cols-12 md:gap-6">
         {gallery.map((img, i) => (
@@ -36,7 +40,7 @@ export function Gallery() {
               <div className={img.ratio === "portrait" ? "aspect-[3/4]" : "aspect-[16/10]"}>
                 <img
                   src={img.src}
-                  alt={img.alt}
+                  alt={pick(img.alt)}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
@@ -71,7 +75,7 @@ export function Gallery() {
             <motion.img
               key={active}
               src={gallery[active].src}
-              alt={gallery[active].alt}
+              alt={pick(gallery[active].alt)}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
@@ -79,7 +83,7 @@ export function Gallery() {
               className="max-h-[85vh] max-w-full object-contain"
             />
             <span className="eyebrow absolute bottom-8 left-1/2 -translate-x-1/2">
-              Click anywhere to close
+              {t("gallery.close")}
             </span>
           </motion.div>
         )}

@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { actress } from "@/data/portfolio";
+import { useLang } from "@/lib/i18n";
 
 export function LoadingScreen({ onDone }: { onDone: () => void }) {
+  const { t } = useLang();
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -18,8 +20,8 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
       {visible && (
         <motion.div
           className="film-grain fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
-          exit={{ opacity: 0, filter: "blur(6px)" }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <motion.p
             className="eyebrow mb-6"
@@ -27,7 +29,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
           >
-            A Portfolio In Motion
+            {t("load.eyebrow")}
           </motion.p>
           <div className="overflow-hidden">
             <motion.h1
@@ -45,7 +47,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
             animate={{ opacity: 1, letterSpacing: "0.5em" }}
             transition={{ duration: 1.2, delay: 0.5 }}
           >
-            Actress · Performer
+            {t("load.sub")}
           </motion.p>
           <motion.span
             className="mt-10 h-px bg-champagne/60"
