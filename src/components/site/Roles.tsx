@@ -3,8 +3,8 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export function Roles() {
   return (
-    <section id="roles" className="relative mx-auto max-w-[100rem] px-6 py-28 md:px-12 md:py-40">
-      <SectionHeading index="02" kicker="Selected Work" title="Roles" />
+    <section id="roles" className="relative mx-auto max-w-[100rem] px-6 py-24 md:px-12 md:py-32">
+      <SectionHeading index="03" kicker="Cinéma & Théâtre" title="Rôles" />
 
       <div className="mt-16 grid gap-6 md:grid-cols-12 md:gap-8">
         {roles.map((role, i) => (
@@ -14,16 +14,17 @@ export function Roles() {
             className={role.span === "tall" ? "md:col-span-5" : "md:col-span-7"}
           >
             <article className="group relative overflow-hidden bg-charcoal">
-              <div className={role.span === "tall" ? "aspect-[4/5]" : "aspect-[16/11]"}>
+              <div className="aspect-[2/3]">
                 <img
                   src={role.image}
-                  alt={`${role.character} in ${role.production}`}
+                  alt={`Affiche · ${role.production}`}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                  decoding="async"
+                  className="h-full w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 />
               </div>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent opacity-40 transition-opacity duration-700 group-hover:opacity-95" />
 
               <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 md:p-8">
                 <span className="eyebrow flex items-center gap-3">

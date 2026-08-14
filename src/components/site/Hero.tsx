@@ -21,12 +21,25 @@ export function Hero({ start }: { start: boolean }) {
         <img
           src={actress.heroImage}
           alt={`${actress.fullName}, actress, cinematic portrait`}
-          width={1280}
-          height={1600}
-          className="h-full w-full object-cover object-[50%_28%] opacity-80"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-[55%_55%]"
+          style={{
+            imageRendering: "auto",
+            filter: "contrast(1.04) saturate(1.05) brightness(0.96)",
+            willChange: "transform",
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-background/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/40" />
+        {/* subtle film grain vignette */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/15 to-background/85" />
+        {/* left-side scrim for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/25 to-transparent" />
+        {/* deep bottom fade */}
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background to-transparent" />
+        {/* top navbar scrim */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/80 to-transparent" />
+        {/* subtle warm colour cast */}
+        <div className="absolute inset-0 mix-blend-overlay bg-[radial-gradient(120%_80%_at_20%_60%,rgba(231,215,177,0.12),transparent_60%)]" />
       </motion.div>
 
       <motion.div
@@ -43,7 +56,10 @@ export function Hero({ start }: { start: boolean }) {
           {actress.whisper}
         </motion.p>
 
-        <h1 className="font-display leading-[0.86] tracking-[-0.02em]">
+        <h1
+          className="font-display leading-[0.86] tracking-[-0.02em]"
+          style={{ textShadow: "0 4px 40px rgba(0,0,0,0.55)" }}
+        >
           {[actress.firstName, actress.lastName].map((word, i) => (
             <span key={word} className="block overflow-hidden">
               <motion.span

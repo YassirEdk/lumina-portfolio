@@ -30,21 +30,20 @@ function Counter({ target }: { target: number }) {
 export function About() {
   return (
     <section id="about" className="relative mx-auto max-w-[100rem] px-6 py-28 md:px-12 md:py-40">
-      <SectionHeading index="01" kicker="The Actress" title="A face for every silence." />
+      <SectionHeading index="01" kicker="L'actrice" title="Un visage, plusieurs univers." />
 
       <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5 lg:col-start-1" y={40}>
           <figure className="relative">
             <img
               src={actress.aboutImage}
-              alt={`${actress.fullName} portrait by a window`}
-              width={1008}
-              height={1312}
+              alt={`${actress.fullName} portrait`}
               loading="lazy"
-              className="w-full object-cover grayscale-[0.35] transition-all duration-1000 hover:grayscale-0"
+              decoding="async"
+              className="w-full object-cover transition-transform duration-1000 hover:scale-[1.02]"
               style={{ boxShadow: "var(--shadow-frame)" }}
             />
-            <figcaption className="eyebrow mt-4">Casablanca · 2026</figcaption>
+            <figcaption className="eyebrow mt-4">Maroc · 2026</figcaption>
           </figure>
         </Reveal>
 
@@ -59,13 +58,13 @@ export function About() {
 
           <div className="mt-12 grid grid-cols-2 gap-x-10 gap-y-8 border-t border-border pt-10 sm:grid-cols-2">
             <Reveal>
-              <h3 className="eyebrow mb-3">Age / Base</h3>
+              <h3 className="eyebrow mb-3">Âge / Base</h3>
               <p className="font-display text-2xl">
                 {actress.age} · {actress.location}
               </p>
             </Reveal>
             <Reveal delay={0.06}>
-              <h3 className="eyebrow mb-3">Specialties</h3>
+              <h3 className="eyebrow mb-3">Spécialités</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 {actress.specialties.map((s) => (
                   <li key={s}>{s}</li>
@@ -73,7 +72,7 @@ export function About() {
               </ul>
             </Reveal>
             <Reveal delay={0.12}>
-              <h3 className="eyebrow mb-3">Languages</h3>
+              <h3 className="eyebrow mb-3">Langues</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
                 {actress.languages.map((l) => (
                   <li key={l}>{l}</li>
@@ -81,11 +80,11 @@ export function About() {
               </ul>
             </Reveal>
             <Reveal delay={0.18}>
-              <h3 className="eyebrow mb-3">Disciplines</h3>
+              <h3 className="eyebrow mb-3">Univers</h3>
               <ul className="space-y-1 text-sm text-muted-foreground">
-                <li>Cinema</li>
-                <li>Theatre</li>
-                <li>Television</li>
+                <li>Marques & Lifestyle</li>
+                <li>Hôtellerie</li>
+                <li>Cinéma & Contenu digital</li>
               </ul>
             </Reveal>
           </div>

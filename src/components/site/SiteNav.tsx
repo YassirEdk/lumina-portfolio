@@ -5,6 +5,7 @@ import { actress } from "@/data/portfolio";
 const links = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Collaborations", href: "#collaborations" },
   { label: "Roles", href: "#roles" },
   { label: "Gallery", href: "#gallery" },
   { label: "Showreel", href: "#showreel" },

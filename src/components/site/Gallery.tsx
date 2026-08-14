@@ -22,11 +22,11 @@ export function Gallery() {
 
   return (
     <section id="gallery" className="relative mx-auto max-w-[100rem] px-6 py-28 md:px-12 md:py-40">
-      <SectionHeading index="03" kicker="Portraits" title="Gallery" />
+      <SectionHeading index="04" kicker="Portraits" title="Gallery" />
 
       <div className="mt-16 grid auto-rows-auto gap-5 md:grid-cols-12 md:gap-6">
         {gallery.map((img, i) => (
-          <Reveal key={img.src} delay={(i % 3) * 0.07} className={spans[i % spans.length]}>
+          <Reveal key={`${img.src}-${i}`} delay={(i % 3) * 0.07} className={spans[i % spans.length]}>
             <button
               type="button"
               onClick={() => setActive(i)}
@@ -38,6 +38,7 @@ export function Gallery() {
                   src={img.src}
                   alt={img.alt}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                 />
               </div>

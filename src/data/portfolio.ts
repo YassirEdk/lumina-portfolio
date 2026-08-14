@@ -1,58 +1,100 @@
-import heroPortrait from "@/assets/hero-portrait.jpg";
-import aboutPortrait from "@/assets/about-portrait.jpg";
-import role1 from "@/assets/role-1.jpg";
-import role2 from "@/assets/role-2.jpg";
-import role3 from "@/assets/role-3.jpg";
-import role4 from "@/assets/role-4.jpg";
+const filmPavillonJ = "/film-pavillon-j.jpg";
+const filmNomades = "/film-nomades.jpg";
 import showreelStill from "@/assets/showreel.jpg";
-import gallery1 from "@/assets/gallery-1.jpg";
-import gallery2 from "@/assets/gallery-2.jpg";
-import gallery3 from "@/assets/gallery-3.jpg";
-import gallery4 from "@/assets/gallery-4.jpg";
-import gallery5 from "@/assets/gallery-5.jpg";
 import bts1 from "@/assets/bts-1.jpg";
 import bts2 from "@/assets/bts-2.jpg";
 import bts3 from "@/assets/bts-3.jpg";
 
+const rim1 = "/rim-1.png";
+const rim2 = "/rim-2.png";
+const rim3 = "/rim-3.jfif";
+const rim4 = "/rim-4.jpg";
+const rim5 = "/rim-5.jpg";
+const rim6 = "/rim-6.jpg";
+
 export const actress = {
-  firstName: "LINA",
-  lastName: "EL AMRANI",
-  fullName: "Lina El Amrani",
-  tagline: "Actress · Performer · Storyteller",
-  whisper: "Every story deserves a face.",
+  firstName: "RIM",
+  lastName: "FETHI",
+  fullName: "Rim Fethi",
+  tagline: "Actrice · Créatrice de contenu · Collaborations",
+  whisper: "Chaque histoire mérite un visage.",
   age: "23",
-  location: "Casablanca / Paris",
-  heroImage: heroPortrait,
-  aboutImage: aboutPortrait,
+  location: "Maroc",
+  heroImage: "/hero.jfif",
+  aboutImage: rim1,
   bio: [
-    "Lina works from instinct. Trained in physical theatre before the camera ever found her, she builds characters from breath, silence and the small gestures most people miss.",
-    "From black-box stages in Casablanca to film sets in Paris, she is drawn to women who carry something unspoken.",
+    "Actrice marocaine, je collabore régulièrement avec différentes marques, des établissements hôteliers et des enseignes lifestyle.",
+    "À travers des campagnes de communication, du contenu digital et des partenariats créatifs, je prête mon image à des univers qui racontent une histoire.",
   ],
-  languages: ["Arabic — native", "French — fluent", "English — fluent", "Darija — native"],
-  specialties: ["Drama", "Physical theatre", "Improvisation", "Camera intimacy"],
+  languages: ["Arabe — natif", "Darija — natif", "Français — courant", "Anglais — courant"],
+  specialties: ["Campagnes de marque", "Contenu digital", "Lifestyle & hôtellerie", "Jeu caméra"],
   stats: [
-    { num: 1, label: "Feature Film" },
-    { num: 4, label: "Short Films" },
-    { num: 3, label: "Theatre Productions" },
-    { num: 8, label: "Years Performing" },
+    { num: 40, label: "Campagnes" },
+    { num: 12, label: "Marques" },
+    { num: 6, label: "Hôtels" },
+    { num: 5, label: "Années d'expérience" },
   ],
   skills: [
     "Acting",
-    "Theatre",
-    "Improvisation",
-    "Dance",
+    "Modeling",
+    "Content Creation",
+    "Brand Storytelling",
+    "Editorial",
     "Voice",
     "Camera Performance",
-    "Modeling",
     "Languages",
   ],
   contact: {
-    email: "hello@linaelamrani.com",
-    instagram: "@lina.elamrani",
-    phone: "+212 6 12 34 56 78",
-    location: "Casablanca, Morocco",
+    email: "hello@rimfethi.com",
+    instagram: "@rim.fethi",
+    phone: "+212 6 00 00 00 00",
+    location: "Maroc",
   },
 };
+
+export type Collaboration = {
+  id: string;
+  image: string;
+  brand: string;
+  category: string;
+  handle?: string;
+  link?: string;
+};
+
+export const collaborations: Collaboration[] = [
+  {
+    id: "c1",
+    image: rim1,
+    brand: "Jaal Riad Resort",
+    category: "Hôtellerie",
+    handle: "@jaalriadresort",
+    link: "https://www.instagram.com/p/CuSZJ4_tYR2/",
+  },
+  {
+    id: "c2",
+    image: rim2,
+    brand: "Agafay Hotel · Agadir",
+    category: "Hôtellerie",
+    handle: "@agafay.hotel",
+    link: "https://www.instagram.com/p/CuKRDRut_tw/",
+  },
+  {
+    id: "c3",
+    image: rim3,
+    brand: "Es Saadi Marrakech Resort",
+    category: "Hôtellerie",
+    handle: "@essaadimarrakech",
+    link: "https://www.instagram.com/p/CU8U8IADxUT/",
+  },
+  {
+    id: "c4",
+    image: rim6,
+    brand: "Zen Suites Hotel",
+    category: "Hôtellerie",
+    handle: "@zensuiteshotel",
+    link: "https://www.instagram.com/p/CvFtX4tNovc/",
+  },
+];
 
 export type Role = {
   id: string;
@@ -67,63 +109,45 @@ export type Role = {
 
 export const roles: Role[] = [
   {
-    id: "nour",
-    character: "Nour",
-    production: "The Longest Night",
-    year: "2025",
-    type: "Feature Film",
-    description: "A nurse who walks the same corridor every night, waiting for someone who never arrives.",
-    image: role1,
+    id: "femmes-pavillon-j",
+    character: "Rim",
+    production: "Les Femmes du Pavillon J",
+    year: "2019",
+    type: "Long-métrage · Mohamed Nadif",
+    description:
+      "Rôle récompensé du Prix de la Meilleure Actrice au 37ᵉ Festival Vues d'Afrique (Montréal).",
+    image: filmPavillonJ,
     span: "tall",
   },
   {
-    id: "amina",
-    character: "Amina",
-    production: "Antigone, Reprise",
-    year: "2024",
-    type: "Theatre",
-    description: "Ninety minutes alone on stage, one spotlight, no exit.",
-    image: role2,
-    span: "wide",
-  },
-  {
-    id: "salma",
-    character: "Salma",
-    production: "Rue Sans Nom",
-    year: "2024",
-    type: "Short Film",
-    description: "A girl crossing a city at night, deciding whether to go home.",
-    image: role3,
-    span: "tall",
-  },
-  {
-    id: "the-witness",
-    character: "The Witness",
-    production: "Sable",
-    year: "2023",
-    type: "Short Film",
-    description: "A wordless role told entirely through hands, dust and light.",
-    image: role4,
+    id: "nomades",
+    character: "Rôle principal",
+    production: "Nomades",
+    year: "2018",
+    type: "Long-métrage · Olivier Coussemacq",
+    description:
+      "Drame marocain — un des premiers grands rôles cinéma de Rim Fethi, salué par la critique.",
+    image: filmNomades,
     span: "wide",
   },
 ];
 
 export const showreel = {
   still: showreelStill,
-  runtime: "02:14",
-  credit: "Directed by A. Bennani · Cinematography by M. Ferrand",
+  runtime: "01:30",
+  credit: "Aperçu des campagnes et collaborations récentes.",
 };
 
 export const gallery = [
-  { src: gallery1, alt: "Lina El Amrani in a black silk dress under studio shadow", ratio: "portrait" },
-  { src: gallery2, alt: "Black and white beauty close-up of Lina El Amrani", ratio: "landscape" },
-  { src: gallery3, alt: "Lina El Amrani standing in an empty theatre aisle", ratio: "portrait" },
-  { src: gallery4, alt: "Lina El Amrani behind a sheer curtain", ratio: "portrait" },
-  { src: gallery5, alt: "Editorial portrait of Lina El Amrani in low golden light", ratio: "landscape" },
+  { src: rim1, alt: "Rim Fethi — poolside lifestyle", ratio: "portrait" },
+  { src: rim3, alt: "Rim Fethi — série éditoriale", ratio: "landscape" },
+  { src: rim2, alt: "Rim Fethi — desert escape", ratio: "portrait" },
+  { src: rim4, alt: "Rim Fethi — campagne signature", ratio: "portrait" },
+  { src: rim5, alt: "Rim Fethi — golden hour", ratio: "landscape" },
 ];
 
 export const behindTheScenes = [
-  { src: bts1, alt: "On set between takes", caption: "Between takes — Rue Sans Nom" },
-  { src: bts2, alt: "In the makeup chair", caption: "Call time 05:40" },
-  { src: bts3, alt: "Reading the script in a rehearsal room", caption: "Rehearsal room, Casablanca" },
+  { src: bts1, alt: "Sur un tournage", caption: "En tournage" },
+  { src: bts2, alt: "Séance maquillage", caption: "Séance maquillage" },
+  { src: bts3, alt: "Repérage lumière", caption: "Repérage lumière" },
 ];
