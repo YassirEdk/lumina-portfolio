@@ -51,8 +51,9 @@ export function Collaborations() {
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
               />
-              <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/55" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+              {/* Desktop hover overlay */}
+              <div className="pointer-events-none absolute inset-0 hidden bg-black/0 transition-colors duration-500 md:block md:group-hover:bg-black/55" />
+              <div className="pointer-events-none absolute inset-0 hidden flex-col items-center justify-center gap-2 p-6 text-center opacity-0 transition-opacity duration-500 md:flex md:group-hover:opacity-100">
                 <span className="text-[0.6rem] uppercase tracking-[0.35em] text-champagne">
                   {c.category}
                 </span>
@@ -64,7 +65,23 @@ export function Collaborations() {
                   {c.handle ?? "View on Instagram"}
                 </span>
               </div>
-              <div className="pointer-events-none absolute left-3 top-3 text-[0.55rem] uppercase tracking-[0.3em] text-white/60 mix-blend-difference">
+
+              {/* Always-visible caption (mainly for mobile — fades out on desktop hover) */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-3 pt-10 transition-opacity duration-500 md:pt-14 md:group-hover:opacity-0">
+                <span className="text-[0.55rem] uppercase tracking-[0.3em] text-champagne">
+                  {c.category}
+                </span>
+                <span className="font-display text-sm leading-tight text-white sm:text-base">
+                  {c.brand}
+                </span>
+                {c.handle && (
+                  <span className="text-[0.55rem] uppercase tracking-[0.25em] text-white/70">
+                    {c.handle}
+                  </span>
+                )}
+              </div>
+
+              <div className="pointer-events-none absolute left-3 top-3 text-[0.55rem] uppercase tracking-[0.3em] text-white/70 mix-blend-difference">
                 {String(i + 1).padStart(2, "0")}
               </div>
             </a>

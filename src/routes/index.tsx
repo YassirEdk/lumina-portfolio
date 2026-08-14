@@ -38,7 +38,7 @@ function Index() {
       <CinemaBackground />
       <CustomCursor />
       <LoadingScreen onDone={() => setReady(true)} />
-      <SiteNav />
+      <SiteNav start={ready} />
       <main className="relative z-10">
         <Hero start={ready} />
         <About />

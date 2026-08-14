@@ -2,6 +2,6 @@
   <rect width="64" height="64" rx="12" fill="#0a0908"/>
   <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central"
         font-family="Georgia, 'Times New Roman', serif" font-size="38"
-        font-style="italic" fill="#e7d7b1" letter-spacing="1">L</text>
+        font-style="italic" fill="#e7d7b1" letter-spacing="1">R</text>
   <circle cx="48" cy="18" r="1.6" fill="#e7d7b1"/>
 </svg>

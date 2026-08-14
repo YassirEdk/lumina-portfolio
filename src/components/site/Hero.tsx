@@ -87,6 +87,10 @@ export function Hero({ start }: { start: boolean }) {
             <span className="eyebrow">{actress.location}</span>
             <a
               href="#showreel"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("showreel")?.scrollIntoView({ behavior: "smooth" });
+              }}
               className="nav-link text-[0.7rem] uppercase tracking-[0.3em] text-foreground"
             >
               Watch showreel
