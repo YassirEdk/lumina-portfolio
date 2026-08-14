@@ -1,14 +1,35 @@
 import type { Loc } from "@/lib/i18n";
 
-const filmPavillonJ = "/film-pavillon-j.jpg";
-const filmNomades = "/film-nomades.jpg";
+import filmPavillonJ from "@/assets/film-pavillon-j.jpg";
+import filmNomades from "@/assets/film-nomades.jpg";
 
-const rim1 = "/rim-1.jpg";
-const rim2 = "/rim-2.jpg";
-const rim3 = "/rim-3.jpg";
-const rim4 = "/rim-4.jpg";
-const rim5 = "/rim-5.jpg";
-const rim6 = "/rim-6.jpg";
+import rim1 from "@/assets/rim-1.jpg";
+import rim2 from "@/assets/rim-2.jpg";
+import rim3 from "@/assets/rim-3.jpg";
+import rim4 from "@/assets/rim-4.jpg";
+import rim5 from "@/assets/rim-5.jpg";
+import rim6 from "@/assets/rim-6.jpg";
+
+import gallery1 from "@/assets/gallery-1.jpg";
+import gallery2 from "@/assets/gallery-2.jpg";
+import gallery3 from "@/assets/gallery-3.jpg";
+import gallery4 from "@/assets/gallery-4.jpg";
+import gallery5 from "@/assets/gallery-5.jpg";
+
+import reelCrocsPoster from "@/assets/reel-crocs.jpg";
+import reelCrocsVideo from "@/assets/reel-crocs.mp4";
+import reelVillaPoster from "@/assets/reel-villa.jpg";
+import reelVillaVideo from "@/assets/reel-villa.mp4";
+import reelMarriottPoster from "@/assets/reel-marriott.jpg";
+import reelMarriottVideo from "@/assets/reel-marriott.mp4";
+
+import music1Poster from "@/assets/music-1.jpg";
+import music1Video from "@/assets/music-1.mp4";
+import music2Poster from "@/assets/music-2.jpg";
+import music2Video from "@/assets/music-2.mp4";
+
+import showreelPoster from "@/assets/showreel-poster.jpg";
+import showreelVideo from "@/assets/showreel.mp4";
 
 export const actress = {
   firstName: "RIM",
@@ -109,8 +130,8 @@ export const collaborations: Collaboration[] = [
   },
   {
     id: "c5",
-    image: "/reel-crocs.jpg",
-    video: "/reel-crocs.mp4",
+    image: reelCrocsPoster,
+    video: reelCrocsVideo,
     brand: "Crocs · Anfaplace",
     category: { fr: "Retail · Reel", en: "Retail · Reel" },
     handle: "@crocs",
@@ -118,8 +139,8 @@ export const collaborations: Collaboration[] = [
   },
   {
     id: "c6",
-    image: "/reel-villa.jpg",
-    video: "/reel-villa.mp4",
+    image: reelVillaPoster,
+    video: reelVillaVideo,
     brand: "Villa La Falaise",
     category: { fr: "Hôtellerie · Reel", en: "Hospitality · Reel" },
     handle: "@villalafalaise",
@@ -127,8 +148,8 @@ export const collaborations: Collaboration[] = [
   },
   {
     id: "c7",
-    image: "/reel-marriott.jpg",
-    video: "/reel-marriott.mp4",
+    image: reelMarriottPoster,
+    video: reelMarriottVideo,
     brand: "Marriott",
     category: { fr: "Hôtellerie · Reel", en: "Hospitality · Reel" },
     handle: "@marriotthotels",
@@ -183,8 +204,8 @@ export const roles: Role[] = [
 ];
 
 export const showreel = {
-  still: "/showreel-poster.jpg",
-  video: "/showreel.mp4",
+  still: showreelPoster,
+  video: showreelVideo,
   runtime: "00:44",
   title: { fr: "Un rêve se réalise.", en: "A dream comes true." } as Loc,
   credit: {
@@ -200,27 +221,27 @@ export const gallery = [
     ratio: "portrait",
   },
   {
-    src: "/gallery-1.jpg",
+    src: gallery1,
     alt: { fr: "Rim Fethi — portrait miroir", en: "Rim Fethi — mirror portrait" },
     ratio: "portrait",
   },
   {
-    src: "/gallery-2.jpg",
+    src: gallery2,
     alt: { fr: "Rim Fethi — portrait beauté", en: "Rim Fethi — beauty portrait" },
     ratio: "portrait",
   },
   {
-    src: "/gallery-3.jpg",
+    src: gallery3,
     alt: { fr: "Rim Fethi — portrait N&B salon", en: "Rim Fethi — B&W lounge portrait" },
     ratio: "portrait",
   },
   {
-    src: "/gallery-4.jpg",
+    src: gallery4,
     alt: { fr: "Rim Fethi — lifestyle cacatoès", en: "Rim Fethi — cockatoo lifestyle" },
     ratio: "portrait",
   },
   {
-    src: "/gallery-5.jpg",
+    src: gallery5,
     alt: { fr: "Rim Fethi — Casa De Chicas", en: "Rim Fethi — Casa De Chicas" },
     ratio: "portrait",
   },
@@ -228,16 +249,16 @@ export const gallery = [
 
 export const musicTouch = [
   {
-    video: "/music-2.mp4",
-    poster: "/music-2.jpg",
+    video: music2Video,
+    poster: music2Poster,
     caption: {
       fr: "« Chansons lentes, lumière tamisée. »",
       en: "“Slow songs, low light.”",
     } as Loc,
   },
   {
-    video: "/music-1.mp4",
-    poster: "/music-1.jpg",
+    video: music1Video,
+    poster: music1Poster,
     caption: {
       fr: "« Un salon. Assez fort. »",
       en: "“Living room, loud enough.”",
