@@ -85,20 +85,21 @@ export function SiteNav({ start = true }: { start?: boolean }) {
           />
         </a>
 
-        <div className="hidden items-center gap-9 md:flex">
-          <ul className="flex items-center gap-9">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={scrollTo(l.href)}
-                  className="nav-link text-[0.7rem] uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-500 hover:text-foreground"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <ul className="hidden items-center gap-9 md:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                onClick={scrollTo(l.href)}
+                className="nav-link text-[0.7rem] uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-500 hover:text-foreground"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-4">
           <a
             href={`https://instagram.com/${actress.contact.instagram.replace("@", "")}`}
             target="_blank"
@@ -112,22 +113,22 @@ export function SiteNav({ start = true }: { start?: boolean }) {
               className="transition-transform duration-500 group-hover:scale-110"
             />
           </a>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          className="flex h-8 w-8 flex-col items-end justify-center gap-[6px] md:hidden"
-        >
-          <span
-            className={`h-px bg-foreground transition-all duration-500 ${open ? "w-6 translate-y-[3px] rotate-45" : "w-6"}`}
-          />
-          <span
-            className={`h-px bg-foreground transition-all duration-500 ${open ? "w-6 -translate-y-[4px] -rotate-45" : "w-4"}`}
-          />
-        </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="flex h-8 w-8 flex-col items-end justify-center gap-[6px] md:hidden"
+          >
+            <span
+              className={`h-px bg-foreground transition-all duration-500 ${open ? "w-6 translate-y-[3px] rotate-45" : "w-6"}`}
+            />
+            <span
+              className={`h-px bg-foreground transition-all duration-500 ${open ? "w-6 -translate-y-[4px] -rotate-45" : "w-4"}`}
+            />
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
