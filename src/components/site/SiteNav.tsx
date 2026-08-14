@@ -35,7 +35,7 @@ export function SiteNav({ start = true }: { start?: boolean }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${
         scrolled
-          ? "border-b border-border bg-background/60 backdrop-blur-xl"
+          ? "border-b border-border bg-background/85 backdrop-blur-sm"
           : "border-b border-transparent"
       }`}
     >
@@ -43,46 +43,11 @@ export function SiteNav({ start = true }: { start?: boolean }) {
         <a
           href="#home"
           onClick={scrollTo("#home")}
-          className="group relative font-display text-lg tracking-[0.28em] uppercase"
+          className={`logo-shine relative font-display text-lg tracking-[0.28em] uppercase transition-opacity duration-700 ${start ? "opacity-100" : "opacity-0"}`}
           aria-label={actress.fullName}
         >
-          <span className="flex items-baseline gap-[0.35em]">
-            {[actress.firstName, actress.lastName].map((word, wi) => (
-              <span key={word} className="flex">
-                {word.split("").map((ch, i) => (
-                  <motion.span
-                    key={`${wi}-${i}`}
-                    className="inline-block transition-colors duration-500 group-hover:text-champagne"
-                    initial={{ y: "110%", opacity: 0 }}
-                    animate={start ? { y: 0, opacity: 1 } : { y: "110%", opacity: 0 }}
-                    transition={{
-                      duration: 0.9,
-                      delay: 0.2 + (wi * word.length + i) * 0.05,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    whileHover={{ y: -3 }}
-                  >
-                    {ch}
-                  </motion.span>
-                ))}
-              </span>
-            ))}
-            <motion.span
-              className="text-champagne"
-              initial={{ opacity: 0, scale: 0.4 }}
-              animate={start ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.4 }}
-              transition={{ duration: 0.6, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            >
-              .
-            </motion.span>
-          </span>
-          <motion.span
-            aria-hidden
-            className="absolute -bottom-1 left-0 block h-px bg-champagne"
-            initial={{ width: 0 }}
-            animate={start ? { width: "100%" } : { width: 0 }}
-            transition={{ duration: 1.4, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          />
+          {actress.firstName} {actress.lastName}
+          <span className="text-champagne">.</span>
         </a>
 
         <ul className="hidden items-center gap-9 md:flex">
@@ -138,7 +103,7 @@ export function SiteNav({ start = true }: { start?: boolean }) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-border bg-background/98 md:hidden"
           >
             <ul className="flex flex-col px-6 py-6">
               {links.map((l, i) => (

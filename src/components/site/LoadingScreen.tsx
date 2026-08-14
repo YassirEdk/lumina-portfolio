@@ -9,7 +9,7 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
     const t = setTimeout(() => {
       setVisible(false);
       onDone();
-    }, 1700);
+    }, 1100);
     return () => clearTimeout(t);
   }, [onDone]);
 

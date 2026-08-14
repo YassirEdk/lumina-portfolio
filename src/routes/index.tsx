@@ -26,6 +26,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: `${actress.fullName} — Actress` },
       { property: "og:description", content: actress.whisper },
     ],
+    links: [
+      { rel: "preload", as: "image", href: actress.heroImage, fetchpriority: "high" },
+    ],
   }),
   component: Index,
 });

@@ -290,3 +290,44 @@ img {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
+
+/* Logo shine — cheap gradient sweep across the text */
+.logo-shine {
+  background: linear-gradient(
+    100deg,
+    var(--foreground) 0%,
+    var(--foreground) 42%,
+    var(--champagne) 50%,
+    var(--foreground) 58%,
+    var(--foreground) 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: logo-sheen 6s ease-in-out infinite;
+  will-change: background-position;
+}
+.logo-shine > .text-champagne {
+  -webkit-text-fill-color: var(--champagne);
+  color: var(--champagne);
+}
+@keyframes logo-sheen {
+  0%,
+  15% {
+    background-position: 100% 0;
+  }
+  55%,
+  100% {
+    background-position: -80% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-shine {
+    animation: none;
+    background: none;
+    color: var(--foreground);
+    -webkit-text-fill-color: var(--foreground);
+  }
+}

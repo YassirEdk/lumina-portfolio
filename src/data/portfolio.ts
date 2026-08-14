@@ -5,9 +5,9 @@ import bts1 from "@/assets/bts-1.jpg";
 import bts2 from "@/assets/bts-2.jpg";
 import bts3 from "@/assets/bts-3.jpg";
 
-const rim1 = "/rim-1.png";
-const rim2 = "/rim-2.png";
-const rim3 = "/rim-3.jfif";
+const rim1 = "/rim-1.jpg";
+const rim2 = "/rim-2.jpg";
+const rim3 = "/rim-3.jpg";
 const rim4 = "/rim-4.jpg";
 const rim5 = "/rim-5.jpg";
 const rim6 = "/rim-6.jpg";
@@ -20,7 +20,7 @@ export const actress = {
   whisper: "Chaque histoire mérite un visage.",
   age: "23",
   location: "Maroc",
-  heroImage: "/hero.jfif",
+  heroImage: rim5,
   aboutImage: rim1,
   bio: [
     "Actrice marocaine, je collabore régulièrement avec différentes marques, des établissements hôteliers et des enseignes lifestyle.",

@@ -23,23 +23,25 @@ export function Hero({ start }: { start: boolean }) {
           alt={`${actress.fullName}, actress, cinematic portrait`}
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover object-[55%_55%]"
+          className="h-full w-full object-cover object-[50%_30%]"
           style={{
             imageRendering: "auto",
-            filter: "contrast(1.04) saturate(1.05) brightness(0.96)",
+            filter: "contrast(1.12) brightness(1.02)",
             willChange: "transform",
           }}
         />
-        {/* subtle film grain vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/15 to-background/85" />
+        {/* subtle top-to-bottom vignette */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-transparent to-background/70" />
         {/* left-side scrim for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-background/10 to-transparent" />
         {/* deep bottom fade */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/40 to-transparent" />
         {/* top navbar scrim */}
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/80 to-transparent" />
-        {/* subtle warm colour cast */}
-        <div className="absolute inset-0 mix-blend-overlay bg-[radial-gradient(120%_80%_at_20%_60%,rgba(231,215,177,0.12),transparent_60%)]" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/70 to-transparent" />
+        {/* warm cinematic colour cast on shadow side */}
+        <div className="absolute inset-0 mix-blend-overlay bg-[radial-gradient(120%_80%_at_15%_65%,rgba(231,215,177,0.14),transparent_60%)]" />
+        {/* global dark filter to soften the image */}
+        <div className="absolute inset-0 bg-black/35" />
       </motion.div>
 
       <motion.div
