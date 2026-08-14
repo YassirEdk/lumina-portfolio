@@ -1,24 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { actress } from "@/data/portfolio";
+import { CinemaBackground } from "@/components/site/CinemaBackground";
+import { CustomCursor } from "@/components/site/CustomCursor";
+import { LoadingScreen } from "@/components/site/LoadingScreen";
+import { SiteNav } from "@/components/site/SiteNav";
+import { Hero } from "@/components/site/Hero";
+import { About } from "@/components/site/About";
+import { Roles } from "@/components/site/Roles";
+import { Showreel } from "@/components/site/Showreel";
+import { Gallery } from "@/components/site/Gallery";
+import { BehindTheScenes } from "@/components/site/BehindTheScenes";
+import { Skills } from "@/components/site/Skills";
+import { Contact } from "@/components/site/Contact";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: `${actress.fullName} — Actress · Performer` },
+      {
+        name: "description",
+        content: `${actress.fullName} — actress, performer and storyteller. Selected roles, showreel and editorial portfolio.`,
+      },
+      { property: "og:title", content: `${actress.fullName} — Actress` },
+      { property: "og:description", content: actress.whisper },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [ready, setReady] = useState(false);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative min-h-screen overflow-x-hidden bg-[#0a0908] text-[#f2ede4] antialiased">
+      <CinemaBackground />
+      <CustomCursor />
+      <LoadingScreen onDone={() => setReady(true)} />
+      <SiteNav />
+      <main className="relative z-10">
+        <Hero start={ready} />
+        <About />
+        <Roles />
+        <Showreel />
+        <Gallery />
+        <BehindTheScenes />
+        <Skills />
+        <Contact />
+      </main>
+      <footer className="relative z-10 border-t border-white/10 px-6 py-10 text-center text-xs tracking-[0.35em] text-white/40 sm:px-10">
+        © {new Date().getFullYear()} {actress.fullName.toUpperCase()} · ACTRESS / PERFORMER
+      </footer>
     </div>
   );
 }
