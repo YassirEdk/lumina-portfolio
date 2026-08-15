@@ -9,6 +9,7 @@ import { SiteNav } from "@/components/site/SiteNav";
 import { Hero } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
 import { Collaborations } from "@/components/site/Collaborations";
+import { InstagramAnalytics } from "@/components/site/InstagramAnalytics";
 import { Roles } from "@/components/site/Roles";
 import { Showreel } from "@/components/site/Showreel";
 import { Gallery } from "@/components/site/Gallery";
@@ -47,6 +48,7 @@ function Index() {
       <main className="relative z-10">
         <Hero start={ready} />
         <About />
+        <InstagramAnalytics />
         <Collaborations />
         <Roles />
         <Showreel />

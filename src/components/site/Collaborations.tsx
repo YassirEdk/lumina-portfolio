@@ -1,5 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Play } from "lucide-react";
+import {
+  ExternalLink,
+  Play,
+  Heart,
+  MessageCircle,
+  Send,
+  Bookmark,
+  Eye,
+} from "lucide-react";
+
+function fmt(n: number) {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+  return String(n);
+}
 import { collaborations, actress, type Collaboration } from "@/data/portfolio";
 import { useLang } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "./Reveal";
@@ -113,24 +127,60 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
         </span>
       </div>
 
-      {/* Always-visible caption (mainly for mobile — fades out on desktop hover) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-3 pt-10 transition-opacity duration-500 md:pt-14 md:group-hover:opacity-0">
-        <span className="text-[0.55rem] uppercase tracking-[0.3em] text-champagne">
-          {pick(c.category)}
-        </span>
-        <span className="font-display text-sm leading-tight text-white sm:text-base">
-          {c.brand}
-        </span>
-        {c.handle && (
-          <span className="text-[0.55rem] uppercase tracking-[0.25em] text-white/70">
-            {c.handle}
+      {/* Instagram-style bottom card — always visible */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent p-3 pt-12 transition-opacity duration-500 md:pt-16 md:group-hover:opacity-0">
+        <div className="flex flex-col gap-1">
+          <span className="font-display text-lg leading-tight text-white sm:text-xl">
+            {c.brand}
           </span>
+          <div className="flex items-center gap-3">
+            <span className="text-[0.65rem] uppercase tracking-[0.3em] text-champagne">
+              {pick(c.category)}
+            </span>
+            {c.handle && (
+              <span className="text-[0.72rem] text-white/80">{c.handle}</span>
+            )}
+          </div>
+        </div>
+        {typeof c.likes === "number" && (
+          <div className="flex flex-col gap-1.5 border-t border-white/10 pt-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3.5">
+                <Heart
+                  size={22}
+                  strokeWidth={2}
+                  className="fill-[#ff3040] text-[#ff3040] drop-shadow-[0_2px_6px_rgba(255,48,64,0.6)]"
+                />
+                <MessageCircle size={22} strokeWidth={2} className="text-white" />
+                <Send size={21} strokeWidth={2} className="-rotate-12 text-white" />
+              </div>
+              <Bookmark size={22} strokeWidth={2} className="text-white" />
+            </div>
+            <div className="flex items-baseline gap-2 text-white">
+              <span className="text-base font-bold tabular-nums sm:text-lg">
+                {fmt(c.likes)}
+              </span>
+              <span className="text-sm font-semibold text-white/90">likes</span>
+              {typeof c.comments === "number" && c.comments > 0 && (
+                <span className="text-xs font-semibold text-white/80 tabular-nums">
+                  · {fmt(c.comments)} {c.comments === 1 ? "comment" : "comments"}
+                </span>
+              )}
+            </div>
+          </div>
         )}
       </div>
 
-      <div className="pointer-events-none absolute left-3 top-3 text-[0.55rem] uppercase tracking-[0.3em] text-white/70 mix-blend-difference">
-        {String(index + 1).padStart(2, "0")}
-      </div>
+      {typeof c.views === "number" ? (
+        <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/65 px-2.5 py-1 text-sm font-bold tabular-nums text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] backdrop-blur-md">
+          <Eye size={14} strokeWidth={2.4} className="text-white" />
+          {fmt(c.views)}
+        </div>
+      ) : (
+        <div className="pointer-events-none absolute left-3 top-3 text-[0.55rem] uppercase tracking-[0.3em] text-white/70 mix-blend-difference">
+          {String(index + 1).padStart(2, "0")}
+        </div>
+      )}
     </a>
   );
 }

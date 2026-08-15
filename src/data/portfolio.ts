@@ -79,7 +79,7 @@ export const actress = {
   ] as Loc[],
   contact: {
     email: "hello@rimfethi.com",
-    instagram: "@rim.fethi",
+    instagram: "@rimfethi",
     phone: "+212 6 00 00 00 00",
     location: { fr: "Maroc", en: "Morocco" } as Loc,
   },
@@ -93,6 +93,9 @@ export type Collaboration = {
   handle?: string;
   link?: string;
   video?: string;
+  likes?: number;
+  comments?: number;
+  views?: number;
 };
 
 export const collaborations: Collaboration[] = [
@@ -103,6 +106,8 @@ export const collaborations: Collaboration[] = [
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@jaalriadresort",
     link: "https://www.instagram.com/p/CuSZJ4_tYR2/",
+    likes: 22300,
+    comments: 132,
   },
   {
     id: "c2",
@@ -111,6 +116,8 @@ export const collaborations: Collaboration[] = [
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@agafay.hotel",
     link: "https://www.instagram.com/p/CuKRDRut_tw/",
+    likes: 27500,
+    comments: 0,
   },
   {
     id: "c3",
@@ -119,6 +126,8 @@ export const collaborations: Collaboration[] = [
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@essaadimarrakech",
     link: "https://www.instagram.com/p/CU8U8IADxUT/",
+    likes: 25900,
+    comments: 3,
   },
   {
     id: "c4",
@@ -127,6 +136,8 @@ export const collaborations: Collaboration[] = [
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@zensuiteshotel",
     link: "https://www.instagram.com/p/CvFtX4tNovc/",
+    likes: 13800,
+    comments: 1,
   },
   {
     id: "c5",
@@ -136,6 +147,9 @@ export const collaborations: Collaboration[] = [
     category: { fr: "Retail · Reel", en: "Retail · Reel" },
     handle: "@crocs",
     link: "https://www.instagram.com/p/DEDejJui-Wa/",
+    likes: 34500,
+    comments: 7,
+    views: 538000,
   },
   {
     id: "c6",
@@ -145,6 +159,8 @@ export const collaborations: Collaboration[] = [
     category: { fr: "Hôtellerie · Reel", en: "Hospitality · Reel" },
     handle: "@villalafalaise",
     link: "https://www.instagram.com/p/C02AvwOiDdw/",
+    likes: 9400,
+    comments: 58,
   },
   {
     id: "c7",
@@ -154,6 +170,8 @@ export const collaborations: Collaboration[] = [
     category: { fr: "Hôtellerie · Reel", en: "Hospitality · Reel" },
     handle: "@marriotthotels",
     link: "https://www.instagram.com/p/DBBjwBni1WI/",
+    likes: 11500,
+    comments: 73,
   },
 ];
 
