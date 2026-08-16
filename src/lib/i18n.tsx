@@ -76,7 +76,7 @@ const dict = {
   // Award (showreel)
   "award.index": { fr: "05", en: "05" },
   "award.kicker": { fr: "Prix · Récompense", en: "Prize · Recognition" },
-  "award.title": { fr: "Prix", en: "Award" },
+  "award.title": { fr: "Prix interprétation féminine", en: "Best Actress Award" },
   "award.play": { fr: "Voir le prix", en: "Play Award" },
   "award.replay": { fr: "Rejouer", en: "Replay" },
 
