@@ -24,7 +24,7 @@ export function Contact() {
       key: "phone",
       label: t("contact.phone"),
       value: actress.contact.phone,
-      href: `tel:${actress.contact.phone.replace(/\s/g, "")}`,
+      href: `https://wa.me/${actress.contact.phone.replace(/[^\d]/g, "")}`,
     },
     {
       key: "location",
@@ -61,8 +61,8 @@ export function Contact() {
                   <a
                     href={d.href}
                     className="nav-link font-display text-xl md:text-2xl"
-                    target={d.key === "instagram" || d.key === "email" ? "_blank" : undefined}
-                    rel={d.key === "instagram" || d.key === "email" ? "noreferrer" : undefined}
+                    target={d.key !== "location" ? "_blank" : undefined}
+                    rel={d.key !== "location" ? "noreferrer" : undefined}
                   >
                     {d.value}
                   </a>
