@@ -5,12 +5,14 @@ import { Reveal } from "./Reveal";
 export function Contact() {
   const { t, pick } = useLang();
 
+  const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(actress.contact.email)}`;
+
   const details = [
     {
       key: "email",
       label: t("contact.email"),
       value: actress.contact.email,
-      href: `mailto:${actress.contact.email}`,
+      href: gmailCompose,
     },
     {
       key: "instagram",
@@ -54,13 +56,13 @@ export function Contact() {
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
             {details.map((d, i) => (
               <Reveal key={d.key} delay={i * 0.06}>
-                <h3 className="eyebrow mb-3">{d.label}</h3>
+                <h3 className="eyebrow mb-3 text-champagne/90">{d.label}</h3>
                 {d.href ? (
                   <a
                     href={d.href}
                     className="nav-link font-display text-xl md:text-2xl"
-                    target={d.key === "instagram" ? "_blank" : undefined}
-                    rel={d.key === "instagram" ? "noreferrer" : undefined}
+                    target={d.key === "instagram" || d.key === "email" ? "_blank" : undefined}
+                    rel={d.key === "instagram" || d.key === "email" ? "noreferrer" : undefined}
                   >
                     {d.value}
                   </a>
@@ -73,7 +75,9 @@ export function Contact() {
 
           <Reveal delay={0.2} className="lg:col-span-5 lg:justify-self-end">
             <a
-              href={`mailto:${actress.contact.email}`}
+              href={gmailCompose}
+              target="_blank"
+              rel="noreferrer"
               className="group relative inline-flex items-center gap-5 overflow-hidden border border-champagne/60 px-10 py-6 text-[0.7rem] uppercase tracking-[0.36em] text-champagne transition-colors duration-700 hover:text-primary-foreground"
             >
               <span className="absolute inset-0 -translate-y-full bg-champagne transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />

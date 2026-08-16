@@ -78,9 +78,9 @@ export const actress = {
     { fr: "Langues", en: "Languages" },
   ] as Loc[],
   contact: {
-    email: "hello@rimfethi.com",
+    email: "therimfethi@gmail.com",
     instagram: "@rimfethi",
-    phone: "+212 6 00 00 00 00",
+    phone: "+212 780-519070",
     location: { fr: "Maroc", en: "Morocco" } as Loc,
   },
 };
@@ -205,7 +205,7 @@ export const roles: Role[] = [
   },
   {
     id: "nomades",
-    character: { fr: "Rôle principal", en: "Lead Role" },
+    character: { fr: "Najat", en: "Najat" },
     production: "Nomades",
     year: "2018",
     type: {

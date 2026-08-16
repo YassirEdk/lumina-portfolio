@@ -21,6 +21,7 @@ const dict = {
   // Nav
   "nav.home": { fr: "Accueil", en: "Home" },
   "nav.about": { fr: "À propos", en: "About" },
+  "nav.analytics": { fr: "Statistiques", en: "Statistics" },
   "nav.collaborations": { fr: "Collaborations", en: "Collaborations" },
   "nav.roles": { fr: "Rôles", en: "Roles" },
   "nav.gallery": { fr: "Galerie", en: "Gallery" },

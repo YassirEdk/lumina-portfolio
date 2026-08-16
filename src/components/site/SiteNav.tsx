@@ -11,8 +11,8 @@ export function SiteNav({ start = true }: { start?: boolean }) {
   const [active, setActive] = useState<string>("home");
 
   const links = [
-    { key: "nav.home", href: "#home" },
     { key: "nav.about", href: "#about" },
+    { key: "nav.analytics", href: "#analytics" },
     { key: "nav.collaborations", href: "#collaborations" },
     { key: "nav.roles", href: "#roles" },
     { key: "nav.award", href: "#showreel" },
@@ -101,6 +101,7 @@ export function SiteNav({ start = true }: { start?: boolean }) {
         <a
           href="#home"
           onClick={scrollTo("#home")}
+          aria-current={active === "home" ? "page" : undefined}
           className={`logo-shine group relative inline-flex items-center gap-2 font-display text-base tracking-[0.28em] uppercase transition-opacity duration-700 sm:text-lg ${start ? "opacity-100" : "opacity-0"}`}
           aria-label={actress.fullName}
         >
@@ -108,6 +109,13 @@ export function SiteNav({ start = true }: { start?: boolean }) {
           <span className="h-1 w-1 rounded-full bg-champagne/70 transition-all duration-500 group-hover:w-3 group-hover:bg-champagne" />
           <span>{actress.lastName}</span>
           <span className="text-champagne">.</span>
+          {active === "home" && (
+            <motion.span
+              layoutId="nav-active"
+              className="absolute -bottom-[0.35rem] left-0 h-px w-full bg-champagne"
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            />
+          )}
         </a>
 
         <ul className="hidden items-center gap-9 md:flex">
