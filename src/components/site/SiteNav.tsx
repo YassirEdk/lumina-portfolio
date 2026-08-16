@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Instagram } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { actress } from "@/data/portfolio";
 import { useLang } from "@/lib/i18n";
 
@@ -8,14 +8,15 @@ export function SiteNav({ start = true }: { start?: boolean }) {
   const { t, lang, setLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("home");
 
   const links = [
     { key: "nav.home", href: "#home" },
     { key: "nav.about", href: "#about" },
     { key: "nav.collaborations", href: "#collaborations" },
     { key: "nav.roles", href: "#roles" },
-    { key: "nav.gallery", href: "#gallery" },
     { key: "nav.award", href: "#showreel" },
+    { key: "nav.gallery", href: "#gallery" },
     { key: "nav.contact", href: "#contact" },
   ] as const;
 
@@ -24,6 +25,30 @@ export function SiteNav({ start = true }: { start?: boolean }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = [
+      ...links.map((l) => l.href.replace("#", "")).filter((id) => id !== "home"),
+      "music",
+    ];
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!els.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+        else if (window.scrollY < 200) setActive("home");
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   const scrollTo = (hash: string) => (e: React.MouseEvent) => {
@@ -73,28 +98,75 @@ export function SiteNav({ start = true }: { start?: boolean }) {
         <a
           href="#home"
           onClick={scrollTo("#home")}
-          className={`logo-shine relative font-display text-lg tracking-[0.28em] uppercase transition-opacity duration-700 ${start ? "opacity-100" : "opacity-0"}`}
+          className={`logo-shine group relative inline-flex items-center gap-2 font-display text-base tracking-[0.28em] uppercase transition-opacity duration-700 sm:text-lg ${start ? "opacity-100" : "opacity-0"}`}
           aria-label={actress.fullName}
         >
-          {actress.firstName} {actress.lastName}
+          <span>{actress.firstName}</span>
+          <span className="h-1 w-1 rounded-full bg-champagne/70 transition-all duration-500 group-hover:w-3 group-hover:bg-champagne" />
+          <span>{actress.lastName}</span>
           <span className="text-champagne">.</span>
         </a>
 
         <ul className="hidden items-center gap-9 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                onClick={scrollTo(l.href)}
-                className="nav-link text-[0.7rem] uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-500 hover:text-foreground"
-              >
-                {t(l.key)}
-              </a>
-            </li>
-          ))}
+          {links.map((l) => {
+            const id = l.href.replace("#", "");
+            const isActive = active === id;
+            const isContact = l.href === "#contact";
+            return (
+              <Fragment key={l.href}>
+                {isContact && (() => {
+                  const musicActive = active === "music";
+                  return (
+                    <li>
+                      <a
+                        href="#music"
+                        onClick={scrollTo("#music")}
+                        aria-current={musicActive ? "page" : undefined}
+                        className={`nav-link relative text-[0.7rem] uppercase tracking-[0.3em] transition-colors duration-500 ${
+                          musicActive
+                            ? "text-champagne"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {lang === "fr" ? "Son" : "Sound"}
+                        {musicActive && (
+                          <motion.span
+                            layoutId="nav-active"
+                            className="absolute -bottom-[0.35rem] left-0 h-px w-full bg-champagne"
+                            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                          />
+                        )}
+                      </a>
+                    </li>
+                  );
+                })()}
+                <li>
+                  <a
+                    href={l.href}
+                    onClick={scrollTo(l.href)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`nav-link relative text-[0.7rem] uppercase tracking-[0.3em] transition-colors duration-500 ${
+                      isActive
+                        ? "text-champagne"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {t(l.key)}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute -bottom-[0.35rem] left-0 h-px w-full bg-champagne"
+                        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    )}
+                  </a>
+                </li>
+              </Fragment>
+            );
+          })}
         </ul>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
           <LangSwitch className="hidden md:flex" />
 
           <a

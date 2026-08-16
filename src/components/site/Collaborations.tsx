@@ -107,7 +107,7 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
             <Play size={9} strokeWidth={2} className="fill-white" /> {t("collab.reel")}
           </span>
         )}
-        <span className="flex items-center gap-1 rounded-full border border-champagne/60 bg-black/60 px-2 py-[3px] text-[0.55rem] uppercase tracking-[0.24em] text-champagne backdrop-blur-sm opacity-100 transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100">
+        <span className="hidden items-center gap-1 rounded-full border border-champagne/60 bg-black/60 px-2 py-[3px] text-[0.55rem] uppercase tracking-[0.24em] text-champagne backdrop-blur-sm opacity-100 transition-opacity duration-500 sm:flex md:opacity-0 md:group-hover:opacity-100">
           <ExternalLink size={9} strokeWidth={2} /> {c.video ? t("collab.openReel") : t("collab.openPost")}
         </span>
       </div>
@@ -128,23 +128,23 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
       </div>
 
       {/* Instagram-style bottom card — always visible */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent p-3 pt-12 transition-opacity duration-500 md:pt-16 md:group-hover:opacity-0">
-        <div className="flex flex-col gap-1">
-          <span className="font-display text-lg leading-tight text-white sm:text-xl">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-2.5 pt-8 transition-opacity duration-500 sm:gap-3 sm:p-3 sm:pt-12 md:pt-16 md:group-hover:opacity-0">
+        <div className="flex flex-col gap-0.5 sm:gap-1">
+          <span className="font-display text-sm leading-tight text-white sm:text-xl">
             {c.brand}
           </span>
-          <div className="flex items-center gap-3">
-            <span className="text-[0.65rem] uppercase tracking-[0.3em] text-champagne">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="text-[0.55rem] uppercase tracking-[0.25em] text-champagne sm:text-[0.65rem] sm:tracking-[0.3em]">
               {pick(c.category)}
             </span>
             {c.handle && (
-              <span className="text-[0.72rem] text-white/80">{c.handle}</span>
+              <span className="hidden text-[0.72rem] text-white/80 sm:inline">{c.handle}</span>
             )}
           </div>
         </div>
         {typeof c.likes === "number" && (
-          <div className="flex flex-col gap-1.5 border-t border-white/10 pt-2">
-            <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-1 border-t border-white/10 pt-1.5 sm:gap-1.5 sm:pt-2">
+            <div className="hidden items-center justify-between sm:flex">
               <div className="flex items-center gap-3.5">
                 <Heart
                   size={22}
@@ -156,14 +156,19 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
               </div>
               <Bookmark size={22} strokeWidth={2} className="text-white" />
             </div>
-            <div className="flex items-baseline gap-2 text-white">
-              <span className="text-base font-bold tabular-nums sm:text-lg">
+            <div className="flex items-baseline gap-1.5 text-white sm:gap-2">
+              <Heart
+                size={12}
+                strokeWidth={0}
+                className="fill-[#ff3040] drop-shadow-[0_1px_3px_rgba(255,48,64,0.6)] sm:hidden"
+              />
+              <span className="text-xs font-bold tabular-nums sm:text-lg">
                 {fmt(c.likes)}
               </span>
-              <span className="text-sm font-semibold text-white/90">likes</span>
+              <span className="text-[0.7rem] font-semibold text-white/90 sm:text-sm">likes</span>
               {typeof c.comments === "number" && c.comments > 0 && (
-                <span className="text-xs font-semibold text-white/80 tabular-nums">
-                  · {fmt(c.comments)} {c.comments === 1 ? "comment" : "comments"}
+                <span className="text-[0.65rem] font-semibold text-white/70 tabular-nums sm:text-xs sm:text-white/80">
+                  · {fmt(c.comments)}
                 </span>
               )}
             </div>
@@ -190,7 +195,7 @@ export function Collaborations() {
   return (
     <section
       id="collaborations"
-      className="relative mx-auto max-w-[100rem] px-6 py-28 md:px-12 md:py-40"
+      className="relative mx-auto max-w-[100rem] px-4 py-16 sm:px-6 sm:py-28 md:px-12 md:py-40"
     >
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <SectionHeading
@@ -217,7 +222,7 @@ export function Collaborations() {
         </p>
       </Reveal>
 
-      <div className="mt-16 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3">
+      <div className="mt-10 grid grid-cols-2 gap-2 sm:mt-16 sm:gap-3 md:grid-cols-3">
         {collaborations.map((c, i) => (
           <Reveal key={c.id} delay={(i % 3) * 0.06}>
             <Tile c={c} index={i} />

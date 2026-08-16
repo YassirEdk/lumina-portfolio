@@ -86,7 +86,7 @@ export function BehindTheScenes() {
   const progress = duration > 0 && isFinite(duration) ? (time / duration) * 100 : 0;
 
   return (
-    <section className="relative overflow-hidden border-y border-border bg-charcoal/40 py-24 md:py-32">
+    <section id="music" className="relative overflow-hidden border-y border-border bg-charcoal/40 py-24 md:py-32">
       <div className="mx-auto max-w-[100rem] px-6 md:px-12">
         <Reveal>
           <p className="eyebrow mb-4 text-champagne">{t("music.eyebrow")}</p>
