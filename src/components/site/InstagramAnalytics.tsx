@@ -289,7 +289,7 @@ export function InstagramAnalytics() {
   const T = {
     en: {
       index: "LIVE",
-      kicker: "Reach & audience",
+      kicker: "Statistics",
       title: "The signal, in numbers.",
       description:
         "Live audience snapshot from Instagram — where the reach lands, who's watching, and when they show up.",
@@ -309,7 +309,7 @@ export function InstagramAnalytics() {
     },
     fr: {
       index: "LIVE",
-      kicker: "Portée & audience",
+      kicker: "Statistiques",
       title: "Le signal, en chiffres.",
       description:
         "Instantané d'audience Instagram — où la portée atterrit, qui regarde, et à quelle heure.",

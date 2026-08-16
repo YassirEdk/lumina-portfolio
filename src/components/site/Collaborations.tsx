@@ -167,8 +167,19 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
               </span>
               <span className="text-[0.7rem] font-semibold text-white/90 sm:text-sm">likes</span>
               {typeof c.comments === "number" && c.comments > 0 && (
-                <span className="text-[0.65rem] font-semibold text-white/70 tabular-nums sm:text-xs sm:text-white/80">
-                  · {fmt(c.comments)}
+                <span className="flex items-baseline gap-1 text-white/85 sm:gap-1.5">
+                  <span className="text-white/50">·</span>
+                  <MessageCircle
+                    size={11}
+                    strokeWidth={2.2}
+                    className="translate-y-[1px] text-white/85 sm:hidden"
+                  />
+                  <span className="text-xs font-bold tabular-nums text-white sm:text-lg">
+                    {fmt(c.comments)}
+                  </span>
+                  <span className="text-[0.7rem] font-semibold text-white/90 sm:text-sm">
+                    comments
+                  </span>
                 </span>
               )}
             </div>

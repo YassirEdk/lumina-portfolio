@@ -43,13 +43,13 @@ export function Hero({ start }: { start: boolean }) {
             start ? "hero-img-zoom" : ""
           }`}
           style={{
-            filter: "contrast(1.12) brightness(1.02)",
+            filter: "contrast(1.13) brightness(0.95)",
           }}
         />
         {/* combined vignette + scrim in a single layer */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,0.55)_0%,rgba(10,9,8,0)_35%,rgba(10,9,8,0.45)_65%,rgba(10,9,8,1)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,0.7)_0%,rgba(10,9,8,0.1)_45%,transparent_100%)]" />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,0.6)_0%,rgba(10,9,8,0.05)_35%,rgba(10,9,8,0.5)_65%,rgba(10,9,8,1)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,0.72)_0%,rgba(10,9,8,0.12)_45%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-black/35" />
       </motion.div>
 
       <motion.div

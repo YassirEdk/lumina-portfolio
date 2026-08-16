@@ -35,7 +35,7 @@ export const actress = {
   firstName: "RIM",
   lastName: "FETHI",
   fullName: "Rim Fethi",
-  age: "23",
+  age: "29",
   location: { fr: "Maroc", en: "Morocco" } as Loc,
   heroImage: rim5,
   aboutImage: rim1,
