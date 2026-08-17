@@ -109,13 +109,19 @@ export function SiteNav({ start = true }: { start?: boolean }) {
           <span className="h-1 w-1 rounded-full bg-champagne/70 transition-all duration-500 group-hover:w-3 group-hover:bg-champagne" />
           <span>{actress.lastName}</span>
           <span className="text-champagne">.</span>
-          {active === "home" && (
-            <motion.span
-              layoutId="nav-active"
-              className="absolute -bottom-[0.35rem] left-0 h-px w-full bg-champagne"
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            />
-          )}
+          <AnimatePresence>
+            {active === "home" && (
+              <motion.span
+                key="logo-underline"
+                initial={{ opacity: 0, scaleX: 0 }}
+                animate={{ opacity: 1, scaleX: 1 }}
+                exit={{ opacity: 0, scaleX: 0 }}
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: "left" }}
+                className="absolute -bottom-[0.35rem] left-0 h-px w-full bg-champagne"
+              />
+            )}
+          </AnimatePresence>
         </a>
 
         <ul className="hidden items-center gap-9 md:flex">

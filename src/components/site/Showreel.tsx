@@ -56,9 +56,31 @@ export function Showreel() {
   };
   const fullscreen = () => {
     const el = wrapRef.current;
-    if (!el) return;
-    if (document.fullscreenElement) document.exitFullscreen();
-    else el.requestFullscreen?.();
+    const v = videoRef.current;
+    if (!el || !v) return;
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element;
+      webkitExitFullscreen?: () => Promise<void>;
+    };
+    if (document.fullscreenElement || doc.webkitFullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else doc.webkitExitFullscreen?.();
+      return;
+    }
+    const vAny = v as HTMLVideoElement & {
+      webkitEnterFullscreen?: () => void;
+      webkitRequestFullscreen?: () => Promise<void>;
+    };
+    if (vAny.webkitEnterFullscreen) {
+      vAny.webkitEnterFullscreen();
+      return;
+    }
+    const elAny = el as HTMLDivElement & {
+      webkitRequestFullscreen?: () => Promise<void>;
+    };
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (elAny.webkitRequestFullscreen) elAny.webkitRequestFullscreen();
+    else if (vAny.webkitRequestFullscreen) vAny.webkitRequestFullscreen();
   };
 
   const progress = duration > 0 && isFinite(duration) ? (time / duration) * 100 : 0;

@@ -542,13 +542,13 @@ export function InstagramAnalytics() {
                 <button
                   type="button"
                   onClick={() => setLightbox(i)}
-                  className="group relative flex aspect-[9/16] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black transition-all duration-500 hover:border-fuchsia-400/40 hover:shadow-[0_20px_60px_-20px_rgba(232,121,249,0.45)]"
+                  className="group relative flex aspect-[9/19.5] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black transition-all duration-500 hover:border-fuchsia-400/40 hover:shadow-[0_20px_60px_-20px_rgba(232,121,249,0.45)] sm:aspect-[9/16]"
                 >
                   <img
                     src={src}
                     alt={`Instagram Insights ${i + 1}`}
                     loading="lazy"
-                    className="h-full w-full object-contain transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] sm:object-contain"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 opacity-80 transition-opacity duration-500 group-hover:opacity-40" />
                   <span className="pointer-events-none absolute left-2 top-2 flex items-center gap-1 rounded-full border border-white/20 bg-black/60 px-1.5 py-[2px] text-[0.5rem] uppercase tracking-[0.25em] text-white/80 backdrop-blur-sm">
@@ -585,7 +585,7 @@ export function InstagramAnalytics() {
               <X size={18} strokeWidth={2} />
             </button>
             <div
-              className="flex items-center gap-2 sm:gap-4"
+              className="relative flex w-full items-center justify-center gap-2 sm:gap-4"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -595,7 +595,7 @@ export function InstagramAnalytics() {
                     (i) => (i === null ? null : (i - 1 + proofShots.length) % proofShots.length),
                   )
                 }
-                className="shrink-0 rounded-full border border-white/20 bg-black/60 p-2 text-white/80 backdrop-blur-sm transition-colors hover:border-fuchsia-400/50 hover:text-fuchsia-200 sm:p-3"
+                className="absolute left-2 bottom-4 z-10 shrink-0 rounded-full border border-white/20 bg-black/60 p-2 text-white/80 backdrop-blur-sm transition-colors hover:border-fuchsia-400/50 hover:text-fuchsia-200 sm:static sm:p-3"
                 aria-label="Previous"
               >
                 <ChevronLeft size={22} strokeWidth={2} />
@@ -607,14 +607,14 @@ export function InstagramAnalytics() {
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 src={proofShots[lightbox]}
                 alt={`Instagram Insights ${lightbox + 1}`}
-                className="max-h-[88vh] max-w-full flex-1 rounded-2xl border border-white/10 object-contain shadow-[0_30px_80px_-20px_rgba(232,121,249,0.35)]"
+                className="max-h-[85vh] max-w-full rounded-2xl border border-white/10 object-contain shadow-[0_30px_80px_-20px_rgba(232,121,249,0.35)] sm:flex-1"
               />
               <button
                 type="button"
                 onClick={() =>
                   setLightbox((i) => (i === null ? null : (i + 1) % proofShots.length))
                 }
-                className="shrink-0 rounded-full border border-white/20 bg-black/60 p-2 text-white/80 backdrop-blur-sm transition-colors hover:border-fuchsia-400/50 hover:text-fuchsia-200 sm:p-3"
+                className="absolute right-2 bottom-4 z-10 shrink-0 rounded-full border border-white/20 bg-black/60 p-2 text-white/80 backdrop-blur-sm transition-colors hover:border-fuchsia-400/50 hover:text-fuchsia-200 sm:static sm:p-3"
                 aria-label="Next"
               >
                 <ChevronRight size={22} strokeWidth={2} />
