@@ -3,6 +3,7 @@ import { Instagram } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import { actress } from "@/data/portfolio";
 import { useLang } from "@/lib/i18n";
+import { DevLogo } from "./DevLogo";
 
 export function SiteNav({ start = true }: { start?: boolean }) {
   const { t, lang, setLang } = useLang();
@@ -186,17 +187,7 @@ export function SiteNav({ start = true }: { start?: boolean }) {
         <div className="flex items-center gap-3 md:gap-4">
           <LangSwitch className="hidden md:flex" />
 
-          <a
-            href="https://eddakhouche-prtfl.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Developed by Eddakhouche"
-            className="group hidden items-center gap-1 rounded-md border border-champagne/40 bg-background/40 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne/10 sm:inline-flex"
-          >
-            <span className="text-champagne/70 transition-colors group-hover:text-champagne">&lt;</span>
-            <span>EDDAKHOUCHE</span>
-            <span className="text-champagne/70 transition-colors group-hover:text-champagne">/&gt;</span>
-          </a>
+          <DevLogo className="hidden sm:inline-flex" />
 
           <a
             href={`https://instagram.com/${actress.contact.instagram.replace("@", "")}`}
