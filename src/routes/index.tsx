@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [ready, setReady] = useState(false);
 
   return (
@@ -57,8 +57,24 @@ function Index() {
         <Skills />
         <Contact />
       </main>
-      <footer className="relative z-10 border-t border-white/10 px-6 py-10 text-center text-xs tracking-[0.35em] text-white/40 sm:px-10">
-        © {new Date().getFullYear()} {actress.fullName.toUpperCase()} · {t("footer.role")}
+      <footer className="relative z-10 flex flex-col items-center gap-5 border-t border-white/10 px-6 py-10 text-center text-xs tracking-[0.35em] text-white/40 sm:px-10">
+        <p>
+          © {new Date().getFullYear()} {actress.fullName.toUpperCase()} · {t("footer.role")}
+        </p>
+        <p className="flex flex-wrap items-center justify-center gap-3 text-[0.65rem] tracking-[0.3em]">
+          <span className="uppercase">{lang === "fr" ? "Développé par" : "Developed by"}</span>
+          <a
+            href="https://eddakhouche-prtfl.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Developed by Eddakhouche"
+            className="group inline-flex items-center gap-1 rounded-md border border-champagne/40 px-2.5 py-1 font-mono tracking-[0.25em] text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne/10"
+          >
+            <span className="text-champagne/70 transition-colors group-hover:text-champagne">&lt;</span>
+            <span>EDDAKHOUCHE</span>
+            <span className="text-champagne/70 transition-colors group-hover:text-champagne">/&gt;</span>
+          </a>
+        </p>
       </footer>
     </div>
   );
