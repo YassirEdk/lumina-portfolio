@@ -255,8 +255,20 @@ export function SiteNav({ start = true }: { start?: boolean }) {
                 </li>
               ))}
             </ul>
-            <div className="mx-6 mb-6 flex items-center justify-between border-t border-border/60 pt-6">
+            <div className="mx-6 mb-6 flex items-center justify-between gap-3 border-t border-border/60 pt-6">
               <LangSwitch />
+              <a
+                href="https://eddakhouche-prtfl.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                aria-label="Developed by Eddakhouche"
+                className="group inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-md border border-champagne/40 bg-background/40 px-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne/10"
+              >
+                <span className="text-champagne/70 transition-colors group-hover:text-champagne">&lt;</span>
+                <span>EDDAKHOUCHE</span>
+                <span className="text-champagne/70 transition-colors group-hover:text-champagne">/&gt;</span>
+              </a>
               <a
                 href={`https://instagram.com/${actress.contact.instagram.replace("@", "")}`}
                 target="_blank"
@@ -266,6 +278,20 @@ export function SiteNav({ start = true }: { start?: boolean }) {
               >
                 <Instagram size={14} strokeWidth={1.4} />
                 {actress.contact.instagram}
+              </a>
+            </div>
+            <div className="mx-6 mb-6 flex justify-center">
+              <a
+                href="https://eddakhouche-prtfl.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                aria-label="Developed by Eddakhouche"
+                className="group inline-flex items-center gap-1 rounded-md border border-champagne/40 bg-background/40 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne/10"
+              >
+                <span className="text-champagne/70 transition-colors group-hover:text-champagne">&lt;</span>
+                <span>EDDAKHOUCHE</span>
+                <span className="text-champagne/70 transition-colors group-hover:text-champagne">/&gt;</span>
               </a>
             </div>
           </motion.div>
