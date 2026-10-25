@@ -187,6 +187,18 @@ export function SiteNav({ start = true }: { start?: boolean }) {
           <LangSwitch className="hidden md:flex" />
 
           <a
+            href="https://eddakhouche-prtfl.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Developed by Eddakhouche"
+            className="group hidden items-center gap-1 rounded-md border border-champagne/40 bg-background/40 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne/10 sm:inline-flex"
+          >
+            <span className="text-champagne/70 transition-colors group-hover:text-champagne">&lt;</span>
+            <span>EDDAKHOUCHE</span>
+            <span className="text-champagne/70 transition-colors group-hover:text-champagne">/&gt;</span>
+          </a>
+
+          <a
             href={`https://instagram.com/${actress.contact.instagram.replace("@", "")}`}
             target="_blank"
             rel="noreferrer"

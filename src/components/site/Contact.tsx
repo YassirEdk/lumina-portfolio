@@ -100,6 +100,20 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[100rem] flex-col items-start justify-between gap-4 px-6 py-10 md:flex-row md:items-center md:px-12">
         <p className="eyebrow">© {actress.fullName}</p>
         <p className="eyebrow">{t("footer.role")}</p>
+        <p className="eyebrow flex items-center gap-2">
+          <span className="text-muted-foreground">Developed by</span>
+          <a
+            href="https://eddakhouche-prtfl.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Developed by Eddakhouche"
+            className="group inline-flex items-center gap-1 rounded-md border border-champagne/40 bg-background/40 px-2.5 py-1 font-mono text-champagne transition-all duration-500 hover:border-champagne hover:bg-champagne/10"
+          >
+            <span className="text-champagne/70 transition-colors group-hover:text-champagne">&lt;</span>
+            <span>EDDAKHOUCHE</span>
+            <span className="text-champagne/70 transition-colors group-hover:text-champagne">/&gt;</span>
+          </a>
+        </p>
       </div>
     </footer>
   );
