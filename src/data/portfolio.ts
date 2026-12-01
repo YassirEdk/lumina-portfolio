@@ -116,6 +116,8 @@ export const collaborations: Collaboration[] = [
     brand: "Agafay Hotel · Marrakech",
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@agafay.hotel",
+    link: "https://www.instagram.com/p/CuKRDRut_tw/",
+    linkDisabled: true,
     likes: 27500,
     comments: 0,
   },
