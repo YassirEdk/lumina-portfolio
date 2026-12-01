@@ -90,6 +90,8 @@ export type Collaboration = {
   category: Loc;
   handle?: string;
   link?: string;
+  /** Temporarily turn off the click-through without deleting the link. */
+  linkDisabled?: boolean;
   video?: string;
   likes?: number;
   comments?: number;
@@ -103,6 +105,8 @@ export const collaborations: Collaboration[] = [
     brand: "Jaal Riad Resort",
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@jaalriadresort",
+    link: "https://www.instagram.com/p/CuSZJ4_tYR2/",
+    linkDisabled: true,
     likes: 22300,
     comments: 132,
   },

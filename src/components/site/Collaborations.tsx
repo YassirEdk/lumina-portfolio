@@ -24,6 +24,8 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [mobilePlaying, setMobilePlaying] = useState(false);
   const hasVideo = Boolean(c.video);
+  // Tiles with linkDisabled keep their link in the data but do not redirect.
+  const link = c.linkDisabled ? undefined : c.link;
 
   // Mobile: autoplay reels when in viewport (muted, loop, playsInline)
   useEffect(() => {
@@ -66,13 +68,13 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
   return (
     <a
       ref={anchorRef}
-      href={c.link}
-      target={c.link ? "_blank" : undefined}
-      rel={c.link ? "noreferrer" : undefined}
+      href={link}
+      target={link ? "_blank" : undefined}
+      rel={link ? "noreferrer" : undefined}
       onMouseEnter={hasVideo ? enter : undefined}
       onMouseLeave={hasVideo ? leave : undefined}
       className={`group relative block aspect-square overflow-hidden bg-charcoal ${
-        c.link ? "" : "cursor-default"
+        link ? "" : "cursor-default"
       }`}
     >
       <img
@@ -106,7 +108,7 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
             <Play size={9} strokeWidth={2} className="fill-white" /> {t("collab.reel")}
           </span>
         )}
-        {c.link && (
+        {link && (
           <span className="hidden items-center gap-1 rounded-full border border-champagne/60 bg-black/60 px-2 py-[3px] text-[0.55rem] uppercase tracking-[0.24em] text-champagne backdrop-blur-sm opacity-100 transition-opacity duration-500 sm:flex md:opacity-0 md:group-hover:opacity-100">
             <ExternalLink size={9} strokeWidth={2} /> {c.video ? t("collab.openReel") : t("collab.openPost")}
           </span>
