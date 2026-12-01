@@ -18,8 +18,6 @@ import gallery5 from "@/assets/gallery-5.jpg";
 
 import reelCrocsPoster from "@/assets/reel-crocs.jpg";
 import reelCrocsVideo from "@/assets/reel-crocs.mp4";
-import reelVillaPoster from "@/assets/reel-villa.jpg";
-import reelVillaVideo from "@/assets/reel-villa.mp4";
 import reelMarriottPoster from "@/assets/reel-marriott.jpg";
 import reelMarriottVideo from "@/assets/reel-marriott.mp4";
 
@@ -112,10 +110,9 @@ export const collaborations: Collaboration[] = [
   {
     id: "c2",
     image: rim2,
-    brand: "Agafay Hotel · Agadir",
+    brand: "Agafay Hotel · Marrakech",
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@agafay.hotel",
-    link: "https://www.instagram.com/p/CuKRDRut_tw/",
     likes: 27500,
     comments: 0,
   },
@@ -150,17 +147,6 @@ export const collaborations: Collaboration[] = [
     likes: 34500,
     comments: 7,
     views: 538000,
-  },
-  {
-    id: "c6",
-    image: reelVillaPoster,
-    video: reelVillaVideo,
-    brand: "Villa La Falaise",
-    category: { fr: "Hôtellerie · Reel", en: "Hospitality · Reel" },
-    handle: "@villalafalaise",
-    link: "https://www.instagram.com/p/C02AvwOiDdw/",
-    likes: 9400,
-    comments: 58,
   },
   {
     id: "c7",

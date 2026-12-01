@@ -66,15 +66,14 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
   return (
     <a
       ref={anchorRef}
-      href={
-        c.link ??
-        `https://instagram.com/${(c.handle ?? actress.contact.instagram).replace("@", "")}`
-      }
-      target="_blank"
-      rel="noreferrer"
+      href={c.link}
+      target={c.link ? "_blank" : undefined}
+      rel={c.link ? "noreferrer" : undefined}
       onMouseEnter={hasVideo ? enter : undefined}
       onMouseLeave={hasVideo ? leave : undefined}
-      className="group relative block aspect-square overflow-hidden bg-charcoal"
+      className={`group relative block aspect-square overflow-hidden bg-charcoal ${
+        c.link ? "" : "cursor-default"
+      }`}
     >
       <img
         src={c.image}
@@ -107,9 +106,11 @@ function Tile({ c, index }: { c: Collaboration; index: number }) {
             <Play size={9} strokeWidth={2} className="fill-white" /> {t("collab.reel")}
           </span>
         )}
-        <span className="hidden items-center gap-1 rounded-full border border-champagne/60 bg-black/60 px-2 py-[3px] text-[0.55rem] uppercase tracking-[0.24em] text-champagne backdrop-blur-sm opacity-100 transition-opacity duration-500 sm:flex md:opacity-0 md:group-hover:opacity-100">
-          <ExternalLink size={9} strokeWidth={2} /> {c.video ? t("collab.openReel") : t("collab.openPost")}
-        </span>
+        {c.link && (
+          <span className="hidden items-center gap-1 rounded-full border border-champagne/60 bg-black/60 px-2 py-[3px] text-[0.55rem] uppercase tracking-[0.24em] text-champagne backdrop-blur-sm opacity-100 transition-opacity duration-500 sm:flex md:opacity-0 md:group-hover:opacity-100">
+            <ExternalLink size={9} strokeWidth={2} /> {c.video ? t("collab.openReel") : t("collab.openPost")}
+          </span>
+        )}
       </div>
 
       {/* Desktop hover overlay */}
