@@ -103,7 +103,6 @@ export const collaborations: Collaboration[] = [
     brand: "Jaal Riad Resort",
     category: { fr: "Hôtellerie", en: "Hospitality" },
     handle: "@jaalriadresort",
-    link: "https://www.instagram.com/p/CuSZJ4_tYR2/",
     likes: 22300,
     comments: 132,
   },
