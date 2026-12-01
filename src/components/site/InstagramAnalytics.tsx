@@ -5,14 +5,13 @@ import { Instagram, TrendingUp, Eye, Users, Sparkles, ShieldCheck, X, ChevronLef
 import { Reveal, SectionHeading } from "./Reveal";
 import { useLang } from "@/lib/i18n";
 import { actress } from "@/data/portfolio";
+import insights1 from "@/assets/insights-1.jpeg";
+import insights2 from "@/assets/insights-2.jpeg";
+import insights3 from "@/assets/insights-3.jpeg";
+import insights4 from "@/assets/insights-4.jpeg";
+import insights5 from "@/assets/insights-5.jpeg";
 
-const proofShots = [
-  "/WhatsApp Image 2026-08-15 at 15.26.56.jpeg",
-  "/WhatsApp Image 2026-08-15 at 15.27.49 (1).jpeg",
-  "/WhatsApp Image 2026-08-15 at 15.28.20.jpeg",
-  "/WhatsApp Image 2026-08-15 at 16.44.56.jpeg",
-  "/WhatsApp Image 2026-08-15 at 20.39.32.jpeg",
-];
+const proofShots = [insights1, insights2, insights3, insights4, insights5];
 
 const cities = [
   { name: "Marrakech", value: 59.9 },
