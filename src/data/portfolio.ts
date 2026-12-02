@@ -9,6 +9,7 @@ import rim3 from "@/assets/rim-3.jpg";
 import rim4 from "@/assets/rim-4.jpg";
 import rim5 from "@/assets/rim-5.jpg";
 import rim6 from "@/assets/rim-6.jpg";
+import aboutPhoto from "@/assets/SnapInsta.to_622478819_18170877745382048_1709285542518378137_n.jpg";
 
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
@@ -36,7 +37,7 @@ export const actress = {
   age: "29",
   location: { fr: "Maroc", en: "Morocco" } as Loc,
   heroImage: rim5,
-  aboutImage: rim1,
+  aboutImage: aboutPhoto,
   bio: [
     {
       fr: "Actrice marocaine, je collabore régulièrement avec différentes marques, des établissements hôteliers et des enseignes lifestyle.",
