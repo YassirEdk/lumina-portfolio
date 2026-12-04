@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Rim Fethi — Actress · Performer · Storyteller">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="#2a2219"/>
+      <stop offset="60%" stop-color="#0f0d0b"/>
+      <stop offset="100%" stop-color="#0a0908"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dcc8a2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#dcc8a2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5a1f24" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#5a1f24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f3ec"/>
+      <stop offset="100%" stop-color="#cfc6b8"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dcc8a2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#dcc8a2" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#dcc8a2" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n">
+        <animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="0.8s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer>
+    </filter>
+    <clipPath id="frame"><rect width="1280" height="440" rx="18"/></clipPath>
+    <style>
+      .serif { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif; }
+      .sans  { font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; }
+      .fade1 { opacity: 0; animation: in 1.6s ease-out 0.2s forwards; }
+      .fade2 { opacity: 0; animation: in 1.6s ease-out 0.8s forwards; }
+      .fade3 { opacity: 0; animation: in 1.6s ease-out 1.4s forwards; }
+      .rise  { opacity: 0; animation: rise 2s cubic-bezier(.2,.7,.2,1) 0.5s forwards; }
+      .drift { animation: drift 14s ease-in-out infinite alternate; }
+      .drift2{ animation: drift2 18s ease-in-out infinite alternate; }
+      .twinkle { animation: tw 4s ease-in-out infinite; }
+      .grow  { transform-origin: 640px 0; transform: scaleX(0); animation: grow 1.8s ease-out 1s forwards; }
+      @keyframes in { to { opacity: 1; } }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); letter-spacing: 0.3em; } to { opacity: 1; transform: translateY(0); letter-spacing: 0.12em; } }
+      @keyframes drift { from { transform: translate(-120px, -20px); } to { transform: translate(160px, 30px); } }
+      @keyframes drift2 { from { transform: translate(140px, 20px); } to { transform: translate(-160px, -30px); } }
+      @keyframes tw { 0%,100% { opacity: .15; } 50% { opacity: .9; } }
+      @keyframes grow { to { transform: scaleX(1); } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="url(#bg)"/>
+    <ellipse class="drift"  cx="640" cy="200" rx="420" ry="220" fill="url(#glow)"/>
+    <ellipse class="drift2" cx="300" cy="360" rx="360" ry="200" fill="url(#glow2)"/>
+
+    <!-- particles -->
+    <g fill="#dcc8a2">
+      <circle class="twinkle" cx="140" cy="90"  r="1.4" style="animation-delay:0s"/>
+      <circle class="twinkle" cx="1110" cy="70" r="1.2" style="animation-delay:1.2s"/>
+      <circle class="twinkle" cx="980" cy="330" r="1.6" style="animation-delay:2.1s"/>
+      <circle class="twinkle" cx="260" cy="300" r="1.1" style="animation-delay:0.7s"/>
+      <circle class="twinkle" cx="820" cy="110" r="1.0" style="animation-delay:2.8s"/>
+      <circle class="twinkle" cx="420" cy="80"  r="1.3" style="animation-delay:1.7s"/>
+      <circle class="twinkle" cx="1190" cy="250" r="1.2" style="animation-delay:3.3s"/>
+      <circle class="twinkle" cx="60"  cy="220" r="1.0" style="animation-delay:2.4s"/>
+    </g>
+
+    <!-- letterbox bars -->
+    <rect width="1280" height="26" fill="#000" opacity="0.55"/>
+    <rect y="414" width="1280" height="26" fill="#000" opacity="0.55"/>
+
+    <text class="sans fade1" x="640" y="104" text-anchor="middle" fill="#dcc8a2" font-size="13" letter-spacing="7">● LUMINA PORTFOLIO — 2026</text>
+
+    <text class="serif rise" x="640" y="248" text-anchor="middle" fill="url(#title)" font-size="132" font-weight="400" letter-spacing="0.12em">RIM FETHI</text>
+
+    <rect class="grow" x="440" y="288" width="400" height="1" fill="url(#line)"/>
+
+    <text class="sans fade2" x="640" y="330" text-anchor="middle" fill="#dcc8a2" font-size="15" letter-spacing="9">ACTRESS · PERFORMER · STORYTELLER</text>
+    <text class="serif fade3" x="640" y="372" text-anchor="middle" fill="#a69d90" font-size="20" font-style="italic">« Every story deserves a face. »</text>
+
+    <rect width="1280" height="440" filter="url(#grain)"/>
+    <rect x="0.5" y="0.5" width="1279" height="439" rx="18" fill="none" stroke="#dcc8a2" stroke-opacity="0.15"/>
+  </g>
+</svg>

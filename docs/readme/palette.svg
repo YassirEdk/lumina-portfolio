@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="220" viewBox="0 0 1280 220" role="img" aria-label="Palette">
+<style>.s{font-family:Jost,"Helvetica Neue",Arial,sans-serif}.f{font-family:"Cormorant Garamond",Georgia,serif}</style>
+<rect width="1280" height="220" rx="18" fill="#0a0908"/><rect x=".5" y=".5" width="1279" height="219" rx="18" fill="none" stroke="#dcc8a2" stroke-opacity=".15"/>
+<rect x="40.0" y="36" width="220.8" height="96" rx="6" fill="#0A0908" stroke="#dcc8a2" stroke-opacity=".25"/>
+<text class="f" x="40.0" y="166" fill="#f2ede4" font-size="24">Noir profond</text>
+<text class="s" x="40.0" y="192" fill="#dcc8a2" font-size="12" letter-spacing="4">#0A0908</text>
+<rect x="284.8" y="36" width="220.8" height="96" rx="6" fill="#1F1C19" stroke="#dcc8a2" stroke-opacity=".25"/>
+<text class="f" x="284.8" y="166" fill="#f2ede4" font-size="24">Charcoal</text>
+<text class="s" x="284.8" y="192" fill="#dcc8a2" font-size="12" letter-spacing="4">#1F1C19</text>
+<rect x="529.6" y="36" width="220.8" height="96" rx="6" fill="#F2EDE4" stroke="#dcc8a2" stroke-opacity=".25"/>
+<text class="f" x="529.6" y="166" fill="#f2ede4" font-size="24">Blanc cassé</text>
+<text class="s" x="529.6" y="192" fill="#dcc8a2" font-size="12" letter-spacing="4">#F2EDE4</text>
+<rect x="774.4" y="36" width="220.8" height="96" rx="6" fill="#DCC8A2" stroke="#dcc8a2" stroke-opacity=".25"/>
+<text class="f" x="774.4" y="166" fill="#f2ede4" font-size="24">Champagne</text>
+<text class="s" x="774.4" y="192" fill="#dcc8a2" font-size="12" letter-spacing="4">#DCC8A2</text>
+<rect x="1019.2" y="36" width="220.8" height="96" rx="6" fill="#4A1C20" stroke="#dcc8a2" stroke-opacity=".25"/>
+<text class="f" x="1019.2" y="166" fill="#f2ede4" font-size="24">Burgundy</text>
+<text class="s" x="1019.2" y="192" fill="#dcc8a2" font-size="12" letter-spacing="4">#4A1C20</text>
+</svg>
